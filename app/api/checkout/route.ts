@@ -2,8 +2,15 @@ import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/lib/auth';
 import { stripe } from '@/lib/stripe';
 import prisma from '@/lib/prisma';
+import { PAYMENTS_OPEN } from '@/lib/payments';
 
 export async function POST(req: NextRequest) {
+  if (!PAYMENTS_OPEN) {
+    return NextResponse.json(
+      { error: 'Payments are not open yet. Please register your interest instead.' },
+      { status: 503 }
+    );
+  }
   try {
     const session = await auth();
 

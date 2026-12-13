@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Check, Crown, Sparkles, Heart, Zap } from 'lucide-react';
+import { PAYMENTS_OPEN, interestHref } from '@/lib/payments';
 
 export default function PricingPage() {
   const plans = [
@@ -136,19 +137,25 @@ export default function PricingPage() {
                 </ul>
 
                 <Link
-                  href={plan.href}
+                  href={PAYMENTS_OPEN || plan.price === 0 ? plan.href : interestHref(`${plan.name} plan`)}
                   className={`block w-full py-3 rounded-full font-semibold text-center transition-all ${
                     plan.popular
                       ? `bg-gradient-to-r ${plan.gradient} text-white hover:shadow-lg`
                       : 'bg-white border-2 border-gray-300 text-gray-900 hover:border-gray-400'
                   }`}
                 >
-                  {plan.cta}
+                  {PAYMENTS_OPEN || plan.price === 0 ? plan.cta : 'Join the waitlist'}
                 </Link>
               </div>
             );
           })}
         </div>
+
+        {!PAYMENTS_OPEN && (
+          <p className="max-w-3xl mx-auto mb-16 p-4 rounded-xl bg-white border-2 border-sand-200 text-center text-gray-700">
+            Paid plans aren&apos;t open yet. Join the waitlist and we&apos;ll email you when they are. Nothing is charged until then.
+          </p>
+        )}
 
         {/* FAQ Section */}
         <div className="max-w-3xl mx-auto">

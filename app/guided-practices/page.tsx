@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Play, Clock, Sparkles, Heart, Wind, Crown } from 'lucide-react';
+import WellbeingNotice from '@/components/soul/WellbeingNotice';
 
 const mockPractices = [
   {
@@ -184,6 +185,10 @@ export default function GuidedPracticesPage() {
             </Link>
           );
         })}
+      </div>
+
+      <div className="mt-16">
+        <WellbeingNotice />
       </div>
 
       {/* Premium CTA */}

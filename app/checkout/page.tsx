@@ -3,6 +3,7 @@
 import { useEffect, useState, Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { useSession } from 'next-auth/react';
+import { PAYMENTS_OPEN, interestHref } from '@/lib/payments';
 import { Loader2, CheckCircle, Calendar, DollarSign, Tag } from 'lucide-react';
 import Link from 'next/link';
 
@@ -161,6 +162,32 @@ function CheckoutContent() {
   );
 }
 
+function PaymentsClosed() {
+  const searchParams = useSearchParams();
+  const title = searchParams.get('title') || 'Upepo Soul';
+  return (
+    <div className="min-h-screen pt-24 pb-16 px-4 flex items-center justify-center">
+      <div className="max-w-lg text-center p-8 rounded-2xl bg-white border-2 border-sand-200">
+        <h1 className="text-3xl font-serif font-bold mb-4 text-gray-900">Booking isn&apos;t open yet</h1>
+        <p className="text-gray-600 mb-6">
+          We aren&apos;t taking payments online yet. Register your interest and we&apos;ll email you when you can book.
+        </p>
+        <div className="flex flex-col sm:flex-row gap-3 justify-center">
+          <a
+            href={interestHref(title)}
+            className="px-6 py-3 rounded-full font-semibold bg-gradient-to-r from-lotus-500 to-gold-500 text-white"
+          >
+            Register your interest
+          </a>
+          <Link href="/soul-sessions" className="px-6 py-3 rounded-full font-semibold border-2 border-gray-300 text-gray-900">
+            Back to sessions
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function CheckoutPage() {
   return (
     <Suspense fallback={
@@ -168,7 +195,7 @@ export default function CheckoutPage() {
         <Loader2 className="w-8 h-8 animate-spin text-lotus-600" />
       </div>
     }>
-      <CheckoutContent />
+      {PAYMENTS_OPEN ? <CheckoutContent /> : <PaymentsClosed />}
     </Suspense>
   );
 }
