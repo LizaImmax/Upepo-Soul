@@ -2,6 +2,8 @@
 
 import Link from 'next/link';
 import { Calendar, Users, Video, Clock, DollarSign, ArrowRight } from 'lucide-react';
+import { PAYMENTS_OPEN, interestHref } from '@/lib/payments';
+import WellbeingNotice from '@/components/soul/WellbeingNotice';
 
 const mockSessions = [
   {
@@ -100,6 +102,12 @@ export default function SoulSessionsPage() {
         </div>
       </div>
 
+      {!PAYMENTS_OPEN && (
+        <p className="mb-8 p-4 rounded-xl bg-lotus-50 border border-lotus-200 text-gray-700">
+          Online booking isn&apos;t open yet. Register your interest and we&apos;ll email you when places can be booked.
+        </p>
+      )}
+
       {/* Upcoming Sessions */}
       <div>
         <h2 className="text-3xl font-serif font-bold mb-8 bg-gradient-to-r from-lotus-600 to-gold-600 bg-clip-text text-transparent">Upcoming Sessions</h2>
@@ -171,13 +179,23 @@ export default function SoulSessionsPage() {
                           <span>Session Full</span>
                         </button>
                       ) : (
-                        <Link
-                          href={`/checkout?type=session&itemId=${session.id}&title=${encodeURIComponent(session.title)}&price=${session.price}`}
-                          className="inline-flex items-center space-x-2 px-6 py-3 rounded-full font-semibold bg-gradient-to-r from-lotus-500 to-gold-500 text-white hover:shadow-lg hover:scale-105 transition-all relative z-10"
-                        >
-                          <span>Book Now</span>
-                          <ArrowRight className="w-4 h-4" />
-                        </Link>
+                        PAYMENTS_OPEN ? (
+                          <Link
+                            href={`/checkout?type=session&itemId=${session.id}&title=${encodeURIComponent(session.title)}&price=${session.price}`}
+                            className="inline-flex items-center space-x-2 px-6 py-3 rounded-full font-semibold bg-gradient-to-r from-lotus-500 to-gold-500 text-white hover:shadow-lg hover:scale-105 transition-all relative z-10"
+                          >
+                            <span>Book Now</span>
+                            <ArrowRight className="w-4 h-4" />
+                          </Link>
+                        ) : (
+                          <a
+                            href={interestHref(session.title)}
+                            className="inline-flex items-center space-x-2 px-6 py-3 rounded-full font-semibold bg-gradient-to-r from-lotus-500 to-gold-500 text-white hover:shadow-lg hover:scale-105 transition-all relative z-10"
+                          >
+                            <span>Register your interest</span>
+                            <ArrowRight className="w-4 h-4" />
+                          </a>
+                        )
                       )}
                     </div>
                   </div>
@@ -186,6 +204,10 @@ export default function SoulSessionsPage() {
             );
           })}
         </div>
+      </div>
+
+      <div className="mt-16">
+        <WellbeingNotice />
       </div>
 
       {/* CTA Section */}

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Wind, Heart, Mail } from 'lucide-react';
+import WellbeingNotice from '@/components/soul/WellbeingNotice';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -69,7 +70,10 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-sand-200 mt-12 pt-8 text-center text-sm text-gray-500">
+        <div className="border-t border-sand-200 mt-12 pt-8 text-center text-sm text-gray-500 space-y-3">
+          <div className="max-w-3xl mx-auto">
+            <WellbeingNotice compact />
+          </div>
           <p>© {currentYear} Upepo Soul. All rights reserved.</p>
         </div>
       </div>

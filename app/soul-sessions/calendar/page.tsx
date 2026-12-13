@@ -8,6 +8,7 @@ import { Calendar as CalendarIcon, Clock, DollarSign } from 'lucide-react';
 // @ts-ignore - CSS import
 import 'react-big-calendar/lib/css/react-big-calendar.css';
 import toast from 'react-hot-toast';
+import { PAYMENTS_OPEN, interestHref } from '@/lib/payments';
 
 const localizer = momentLocalizer(moment);
 
@@ -205,12 +206,26 @@ export default function SessionsCalendarPage() {
                 <p className="text-gray-700 mb-6">{selectedSession.description}</p>
 
                 {selectedSession.capacity - selectedSession._count.bookings > 0 ? (
-                  <button
-                    onClick={handleBookSession}
-                    className="w-full py-3 rounded-full bg-gradient-to-r from-lotus-500 to-gold-500 text-white font-semibold hover:shadow-lg transition-all"
-                  >
-                    Book This Session
-                  </button>
+                  PAYMENTS_OPEN ? (
+                    <button
+                      onClick={handleBookSession}
+                      className="w-full py-3 rounded-full bg-gradient-to-r from-lotus-500 to-gold-500 text-white font-semibold hover:shadow-lg transition-all"
+                    >
+                      Book This Session
+                    </button>
+                  ) : (
+                    <>
+                      <a
+                        href={interestHref(selectedSession.title)}
+                        className="block w-full py-3 text-center rounded-full bg-gradient-to-r from-lotus-500 to-gold-500 text-white font-semibold hover:shadow-lg transition-all"
+                      >
+                        Register your interest
+                      </a>
+                      <p className="mt-2 text-xs text-gray-500 text-center">
+                        Online booking isn&apos;t open yet. We&apos;ll email you when it is.
+                      </p>
+                    </>
+                  )
                 ) : (
                   <button
                     disabled
